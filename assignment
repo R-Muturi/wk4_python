@@ -1,0 +1,39 @@
+import os
+
+def process_file_with_error_handling():
+    """
+    Reads content from a user-specified file, converts it to uppercase,
+    and writes the modified content to a new file.
+    Handles various I/O and user-related errors.
+    """
+    input_filename = input("Please enter the name of the file to read: ")
+    output_filename = f"modified_{input_filename}"
+
+    try:
+        # Step 1: Attempt to open and read the input file
+        with open(input_filename, 'r') as file:
+            content = file.read()
+        
+        # Step 2: Modify the content
+        modified_content = content.upper()
+        
+        print(f"Successfully read and modified content from '{input_filename}'.")
+        
+        # Step 3: Attempt to write the modified content to a new file
+        with open(output_filename, 'w') as file:
+            file.write(modified_content)
+        
+        print(f"Successfully wrote modified content to '{output_filename}'.")
+        
+    # Error Handling for common file operations
+    except FileNotFoundError:
+        print(f"ERROR: The file '{input_filename}' was not found.")
+        print("Please check the filename and try again.")
+    except PermissionError:
+        print(f"ERROR: You do not have permission to access or write to the file '{input_filename}'.")
+    except Exception as e:
+        # A general catch-all for any other unexpected errors
+        print(f"An unexpected error occurred: {e}")
+
+# Call the function to run the program
+process_file_with_error_handling()
